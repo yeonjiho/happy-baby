@@ -17,7 +17,13 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase
 import {getDatabase,ref,onValue,set,update,remove} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 // 참가자 페이지와 동일한 Firebase 설정을 입력하세요.
-const firebaseConfig={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",databaseURL:"https://YOUR_PROJECT-default-rtdb.firebaseio.com",projectId:"YOUR_PROJECT",appId:"YOUR_APP_ID"};
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+  projectId: "YOUR_PROJECT",
+  appId: "YOUR_APP_ID"
+};
 const app=initializeApp(firebaseConfig),db=getDatabase(app),auth=getAuth(app),$=id=>document.getElementById(id);
 let state={seconds:30,chances:3,status:'READY',direction:'STOP',message:'게임 준비 완료',winnerAt:0},timer=null,commandsSeen={};
 function paint(){ $('aStatus').textContent=state.status;$('aTime').textContent=state.seconds+'초';$('aChances').textContent=state.chances+'회';$('aLog').textContent=state.message||'상태 업데이트';$('seconds').value=state.seconds;$('chanceSet').value=state.chances}
