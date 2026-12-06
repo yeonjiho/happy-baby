@@ -1,27 +1,117 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HAPPY BABY 참가자</title>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HAPPY BABY 참가자</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;background:#ffd0e8;font-family:Arial,'Malgun Gothic',sans-serif;color:#70264f}.wrap{max-width:980px;margin:auto;padding:18px}.brand{text-align:center;font-weight:900;font-size:30px;letter-spacing:4px}.sub{text-align:center;font-size:13px;font-weight:bold;letter-spacing:2px;margin:4px 0 18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.screen{background:#202d35;color:#baffd8;border:5px solid white;border-radius:14px;padding:16px;font-family:monospace;min-height:150px}.label{font-size:12px;letter-spacing:1px}.num{font-size:36px;margin:5px 0 12px}.box{background:#ffeafa;border:2px solid white;border-radius:18px;padding:15px;text-align:center}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;margin:auto}.btn{border:1px solid #e5b5cf;background:#fff4fa;color:#74304f;border-radius:13px;padding:13px;font-weight:bold;font-size:18px;min-height:56px;cursor:pointer}.btn:disabled{opacity:.45}.stick{border-radius:50%;background:radial-gradient(circle at 35% 25%,white,#e98cbd 70%,#b84e83);font-size:25px}.down{border-radius:50%;width:90px;height:90px;font-size:28px;background:linear-gradient(145deg,#fff,#f2a3ca);border:5px solid white}.muted{font-size:12px;color:#9b6683}.msg{margin-top:14px;background:#fff1f8;border:2px solid white;border-radius:13px;padding:14px;text-align:center;font-weight:bold;min-height:48px}.row{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}.smallbtn{font-size:13px;padding:9px 13px}.winner{position:fixed;inset:0;background:#ffcae8;z-index:5;display:none;align-items:center;justify-content:center;text-align:center;padding:20px}.winner.show{display:flex}.winbox{background:white;border:7px solid #f58cbe;border-radius:28px;padding:35px;max-width:500px;width:100%;box-shadow:0 12px 35px #9b3b6c55}.winbox .emoji{font-size:85px}.winbox h1{font-size:38px;margin:10px 0;color:#e34d99}.winbox p{font-size:20px;font-weight:bold}@media(max-width:650px){.grid{grid-template-columns:1fr}.brand{font-size:25px}.screen{min-height:130px}.num{font-size:30px}}
-</style></head><body><main class="wrap">
-<div class="brand">HAPPY BABY</div><div class="sub">CLAW MACHINE CONTROL SYSTEM · PLAYER</div>
+*{box-sizing:border-box}
+body{margin:0;background:#ffd0e8;font-family:Arial,'Malgun Gothic',sans-serif;color:#70264f}
+.wrap{max-width:980px;margin:auto;padding:18px}
+.brand{text-align:center;font-weight:900;font-size:30px;letter-spacing:4px}
+.sub{text-align:center;font-size:13px;font-weight:bold;letter-spacing:2px;margin:4px 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.screen{background:#202d35;color:#baffd8;border:5px solid white;border-radius:14px;padding:16px;font-family:monospace;min-height:150px}
+.label{font-size:12px;letter-spacing:1px}
+.num{font-size:36px;margin:5px 0 12px}
+.box{background:#ffeafa;border:2px solid white;border-radius:18px;padding:15px;text-align:center}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;margin:auto}
+.btn{border:1px solid #e5b5cf;background:#fff4fa;color:#74304f;border-radius:13px;padding:13px;font-weight:bold;font-size:18px;min-height:56px;cursor:pointer}
+.btn:disabled{opacity:.45}
+.stick{border-radius:50%;background:radial-gradient(circle at 35% 25%,white,#e98cbd 70%,#b84e83);font-size:25px}
+.down{border-radius:50%;width:90px;height:90px;font-size:28px;background:linear-gradient(145deg,#fff,#f2a3ca);border:5px solid white}
+.muted{font-size:12px;color:#9b6683}
+.msg{margin-top:14px;background:#fff1f8;border:2px solid white;border-radius:13px;padding:14px;text-align:center;font-weight:bold;min-height:48px;overflow-wrap:anywhere}
+.row{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.smallbtn{font-size:13px;padding:9px 13px}
+.winner{position:fixed;inset:0;background:#ffcae8;z-index:5;display:none;align-items:center;justify-content:center;text-align:center;padding:20px}
+.winner.show{display:flex}
+.winbox{background:white;border:7px solid #f58cbe;border-radius:28px;padding:35px;max-width:500px;width:100%;box-shadow:0 12px 35px #9b3b6c55}
+.winbox .emoji{font-size:85px}
+.winbox h1{font-size:38px;margin:10px 0;color:#e34d99}
+.winbox p{font-size:20px;font-weight:bold}
+@media(max-width:650px){
+.grid{grid-template-columns:1fr}
+.brand{font-size:25px}
+.screen{min-height:130px}
+.num{font-size:30px}
+}
+</style>
+</head>
+
+<body>
+<main class="wrap">
+
+<div class="brand">HAPPY BABY</div>
+<div class="sub">CLAW MACHINE CONTROL SYSTEM · PLAYER</div>
+
 <div class="grid">
-<section class="screen"><div class="label">TIME REMAINING</div><div class="num" id="time">00:30</div><div class="label">CLAW CHANCES</div><div class="num" id="chances">03</div></section>
-<section class="screen"><div class="label">MACHINE STATUS</div><div class="num" id="status" style="font-size:22px;margin:12px 0 18px">CONNECTING</div><div class="label">DIRECTION</div><div id="direction" style="font-size:17px;margin-top:7px">STOP</div></section>
-<section class="box"><b>🕹️ JOYSTICK</b><div class="controls" style="margin-top:15px">
+
+<section class="screen">
+<div class="label">TIME REMAINING</div>
+<div class="num" id="time">00:30</div>
+<div class="label">CLAW CHANCES</div>
+<div class="num" id="chances">03</div>
+</section>
+
+<section class="screen">
+<div class="label">MACHINE STATUS</div>
+<div class="num" id="status" style="font-size:22px;margin:12px 0 18px">CONNECTING</div>
+<div class="label">DIRECTION</div>
+<div id="direction" style="font-size:17px;margin-top:7px">STOP</div>
+</section>
+
+<section class="box">
+<b>🕹️ JOYSTICK</b>
+<div class="controls" style="margin-top:15px">
 <span></span><button class="btn" data-dir="앞으로">▲</button><span></span>
-<button class="btn" data-dir="왼쪽">◀</button><button class="btn stick" data-dir="멈추기">🕹️</button><button class="btn" data-dir="오른쪽">▶</button>
-<span></span><button class="btn" data-dir="뒤로">▼</button><span></span></div><div class="muted" style="margin-top:10px">방향 이동</div></section>
-<section class="box" style="display:flex;flex-direction:column;align-items:center;justify-content:center"><b>▼ 하강 버튼</b><button class="btn down" id="drop" style="margin:22px 0">⬇️</button><b>DESCEND</b><div class="muted" style="margin-top:8px">집게 내리기</div></section>
+<button class="btn" data-dir="왼쪽">◀</button>
+<button class="btn stick" data-dir="멈추기">🕹️</button>
+<button class="btn" data-dir="오른쪽">▶</button>
+<span></span><button class="btn" data-dir="뒤로">▼</button><span></span>
 </div>
+<div class="muted" style="margin-top:10px">방향 이동</div>
+</section>
+
+<section class="box" style="display:flex;flex-direction:column;align-items:center;justify-content:center">
+<b>▼ 하강 버튼</b>
+<button class="btn down" id="drop" style="margin:22px 0">⬇️</button>
+<b>DESCEND</b>
+<div class="muted" style="margin-top:8px">집게 내리기</div>
+</section>
+
+</div>
+
 <div class="msg" id="message">서버에 연결하는 중...</div>
-<div class="row"><button class="btn smallbtn" id="enableSound">🔊 소리 켜기</button></div>
-<div class="winner" id="winner"><div class="winbox"><div class="emoji">🎉🧸🎊</div><h1>축하합니다!</h1><p>인형을 뽑았어요!</p><div style="font-size:40px">🏆✨🎁</div><button class="btn smallbtn" id="closeWin">확인</button></div></div>
+
+<div class="row">
+<button class="btn smallbtn" id="enableSound">🔊 소리 켜기</button>
+</div>
+
+<div class="winner" id="winner">
+<div class="winbox">
+<div class="emoji">🎉🧸🎊</div>
+<h1>축하합니다!</h1>
+<p>인형을 뽑았어요!</p>
+<div style="font-size:40px">🏆✨🎁</div>
+<button class="btn smallbtn" id="closeWin">확인</button>
+</div>
+</div>
+
 </main>
+
 <script type="module">
-import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import {getDatabase,ref,onValue,set} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
-import {getAuth,signInAnonymously} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-// 두 페이지에 같은 Firebase 설정을 입력하세요.
+
+import {initializeApp}
+from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+
+import {getDatabase,ref,onValue,set}
+from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+
+import {getAuth,signInAnonymously}
+from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+
 const firebaseConfig = {
   apiKey: "AIzaSyBbA1nn9Y6vQt8jGdBvY8s46Y13U7PHslQ",
   authDomain: "happy-baby-8ade9.firebaseapp.com",
@@ -32,15 +122,193 @@ const firebaseConfig = {
   appId: "1:263881702492:web:0a76dd7e8145b1761aba99",
   measurementId: "G-XEL4JFD3NX"
 };
-const app=initializeApp(firebaseConfig),db=getDatabase(app),auth=getAuth(app);
-const $=id=>document.getElementById(id);let audioReady=false,lastWin=0,lastDir='';
-function speak(t){if(audioReady&&'speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=1.12;speechSynthesis.speak(u)}}
-function victoryTune(){if(!audioReady)return;try{const C=window.AudioContext||window.webkitAudioContext,ctx=new C();const notes=[659,784,988,784,1047,1319];notes.forEach((n,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=n;g.gain.setValueAtTime(.0001,ctx.currentTime+i*.19);g.gain.exponentialRampToValueAtTime(.16,ctx.currentTime+i*.19+.025);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.19+.17);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.19);o.stop(ctx.currentTime+i*.19+.18)});setTimeout(()=>ctx.close(),1600)}catch(e){}}
-$('enableSound').onclick=()=>{audioReady=true;$('enableSound').textContent='🔊 소리 사용 가능';speak('음성 안내가 켜졌습니다')};
-$('closeWin').onclick=()=>$('winner').classList.remove('show');
-function showState(s){s=s||{};$('time').textContent='00:'+String(Math.max(0,Math.min(59,Number(s.seconds??30)))).padStart(2,'0');$('chances').textContent=String(Math.max(0,Number(s.chances??3))).padStart(2,'0');$('status').textContent=s.status||'READY';$('direction').textContent=s.direction||'STOP';$('message').textContent=s.message||'사장님이 게임을 준비하고 있어요.';document.querySelectorAll('[data-dir]').forEach(b=>b.disabled = (s.status!=='PLAYING'));$('drop').disabled=s.status!=='PLAYING';if(s.direction&&s.direction!==lastDir){lastDir=s.direction;if(s.direction!=='STOP')speak(s.direction)}if(s.winnerAt&&s.winnerAt!==lastWin){lastWin=s.winnerAt;$('winner').classList.add('show');victoryTune();speak('축하합니다! 인형을 뽑았어요!')}}
-signInAnonymously(auth).then(()=>{onValue(ref(db,'publicState'),snap=>showState(snap.val()))}).catch(e=>{$('message').textContent='연결 실패: Firebase 설정과 익명 로그인을 확인해 주세요.';console.error(e)});
-function sendCommand(type,value){if(!auth.currentUser)return;set(ref(db,'commands/'+auth.currentUser.uid+'/'+type),{value,at:Date.now()}).catch(console.error)}
-document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{const d=b.dataset.dir;sendCommand('direction',d);$('direction').textContent=d;if(d!=='멈추기')speak(d);else speak('멈추기')});
-$('drop').onclick=()=>{sendCommand('drop','하강');speak('하강')};
-</script></body></html>
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const auth = getAuth(app);
+
+const $ = id => document.getElementById(id);
+
+let audioReady = false;
+let lastWin = 0;
+let lastDir = '';
+
+function speak(t){
+  if(audioReady && 'speechSynthesis' in window){
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = 'ko-KR';
+    u.rate = 1.12;
+    speechSynthesis.speak(u);
+  }
+}
+
+function victoryTune(){
+  if(!audioReady)return;
+
+  try{
+    const C = window.AudioContext || window.webkitAudioContext;
+    const ctx = new C();
+    const notes = [659,784,988,784,1047,1319];
+
+    notes.forEach((n,i)=>{
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+
+      o.type = 'sine';
+      o.frequency.value = n;
+
+      g.gain.setValueAtTime(.0001,ctx.currentTime+i*.19);
+      g.gain.exponentialRampToValueAtTime(.16,ctx.currentTime+i*.19+.025);
+      g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.19+.17);
+
+      o.connect(g);
+      g.connect(ctx.destination);
+
+      o.start(ctx.currentTime+i*.19);
+      o.stop(ctx.currentTime+i*.19+.18);
+    });
+
+    setTimeout(()=>ctx.close(),1600);
+  }catch(e){
+    console.error(e);
+  }
+}
+
+$('enableSound').onclick = ()=>{
+  audioReady = true;
+  $('enableSound').textContent = '🔊 소리 사용 가능';
+  speak('음성 안내가 켜졌습니다');
+};
+
+$('closeWin').onclick = ()=>{
+  $('winner').classList.remove('show');
+};
+
+function showState(s){
+  s = s || {};
+
+  $('time').textContent =
+    '00:' + String(
+      Math.max(0,Math.min(59,Number(s.seconds ?? 30)))
+    ).padStart(2,'0');
+
+  $('chances').textContent =
+    String(Math.max(0,Number(s.chances ?? 3))).padStart(2,'0');
+
+  $('status').textContent = s.status || 'READY';
+  $('direction').textContent = s.direction || 'STOP';
+
+  document.querySelectorAll('[data-dir]').forEach(b=>{
+    b.disabled = s.status !== 'PLAYING';
+  });
+
+  $('drop').disabled = s.status !== 'PLAYING';
+
+  if(s.direction && s.direction !== lastDir){
+    lastDir = s.direction;
+    if(s.direction !== 'STOP' && s.direction !== '멈추기'){
+      speak(s.direction);
+    }
+  }
+
+  if(s.winnerAt && s.winnerAt !== lastWin){
+    lastWin = s.winnerAt;
+    $('winner').classList.add('show');
+    victoryTune();
+    speak('축하합니다! 인형을 뽑았어요!');
+  }
+}
+
+// Firebase 익명 로그인 및 서버 연결
+$('message').textContent = 'Firebase 로그인 중...';
+
+signInAnonymously(auth)
+.then(()=>{
+
+  $('message').textContent = '로그인 성공! 데이터 연결 중...';
+
+  onValue(
+    ref(db,'publicState'),
+
+    snapshot=>{
+
+      if(snapshot.exists()){
+        showState(snapshot.val());
+        $('message').textContent = '🟢 서버 연결 완료!';
+      }else{
+        showState({});
+        $('message').textContent = '🟡 서버 연결 완료! 게임 준비 중...';
+      }
+
+    },
+
+    error=>{
+      $('message').textContent =
+        '데이터 연결 실패: ' + error.message;
+
+      console.error('DATABASE ERROR:',error);
+    }
+  );
+
+})
+.catch(error=>{
+
+  $('message').textContent =
+    '로그인 실패: ' + error.code + ' / ' + error.message;
+
+  console.error('AUTH ERROR:',error);
+
+});
+
+// 참가자 조작 명령 전송
+function sendCommand(type,value){
+
+  if(!auth.currentUser){
+    $('message').textContent = '아직 로그인되지 않았어!';
+    return;
+  }
+
+  set(
+    ref(db,'commands/'+auth.currentUser.uid+'/'+type),
+    {
+      value:value,
+      at:Date.now()
+    }
+  )
+  .catch(error=>{
+    $('message').textContent =
+      '명령 전송 실패: ' + error.message;
+
+    console.error('COMMAND ERROR:',error);
+  });
+}
+
+// 방향 버튼
+document.querySelectorAll('[data-dir]').forEach(b=>{
+
+  b.onclick = ()=>{
+
+    const d = b.dataset.dir;
+
+    sendCommand('direction',d);
+
+    $('direction').textContent = d;
+
+    speak(d === '멈추기' ? '멈추기' : d);
+  };
+
+});
+
+// 하강 버튼
+$('drop').onclick = ()=>{
+
+  sendCommand('drop','하강');
+
+  speak('하강');
+
+};
+
+</script>
+</body>
+</html>
