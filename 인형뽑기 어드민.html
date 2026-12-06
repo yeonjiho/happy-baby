@@ -18,11 +18,14 @@ import {getDatabase,ref,onValue,set,update,remove} from 'https://www.gstatic.com
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 // 참가자 페이지와 동일한 Firebase 설정을 입력하세요.
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
-  projectId: "YOUR_PROJECT",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyBbA1nn9Y6vQt8jGdBvY8s46Y13U7PHslQ",
+  authDomain: "happy-baby-8ade9.firebaseapp.com",
+  databaseURL: "https://happy-baby-8ade9-default-rtdb.firebaseio.com",
+  projectId: "happy-baby-8ade9",
+  storageBucket: "happy-baby-8ade9.firebasestorage.app",
+  messagingSenderId: "263881702492",
+  appId: "1:263881702492:web:0a76dd7e8145b1761aba99",
+  measurementId: "G-XEL4JFD3NX"
 };
 const app=initializeApp(firebaseConfig),db=getDatabase(app),auth=getAuth(app),$=id=>document.getElementById(id);
 let state={seconds:30,chances:3,status:'READY',direction:'STOP',message:'게임 준비 완료',winnerAt:0},timer=null,commandsSeen={};
